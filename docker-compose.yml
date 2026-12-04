@@ -4,10 +4,16 @@ services:
     env_file: ./backend/.env
     environment:
       CORS_ORIGINS: '["http://localhost:8080"]'
+    volumes:
+      - models:/models
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
+      start_period: 300s
   frontend:
     build: ./frontend
     ports: ["8080:80"]
     depends_on: [backend]
+
+volumes:
+  models:

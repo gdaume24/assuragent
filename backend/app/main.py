@@ -1,4 +1,5 @@
 """API FastAPI d'AssurAgent."""
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -14,6 +15,7 @@ from .rag import answer
 from .store import FastEmbedder, VectorStore
 
 state: dict = {}
+log = logging.getLogger("uvicorn.error")
 
 
 def build_store() -> VectorStore:
@@ -21,7 +23,14 @@ def build_store() -> VectorStore:
         store = VectorStore(None)
         store.build(load_documents(settings.data_dir))
         return store
-    store = VectorStore(FastEmbedder(settings.embed_model), mode=settings.search_mode)
+    try:
+        embedder = FastEmbedder(settings.embed_model)
+    except Exception as exc:  # réseau lent ou bloqué : on dégrade proprement vers BM25
+        log.warning("Modèle d'embeddings indisponible (%s) : repli sur la recherche BM25.", exc)
+        store = VectorStore(None)
+        store.build(load_documents(settings.data_dir))
+        return store
+    store = VectorStore(embedder, mode=settings.search_mode)
     if settings.index_path.exists():
         store.load(settings.index_path)
     else:
@@ -57,7 +66,8 @@ class Question(BaseModel):
 @app.get("/health")
 def health():
     store = state["store"]
-    return {"status": "ok", "chunks": len(store.chunks), "documents": store.documents}
+    return {"status": "ok", "search_mode": store.mode, "chunks": len(store.chunks),
+            "documents": store.documents}
 
 
 @app.get("/documents")
