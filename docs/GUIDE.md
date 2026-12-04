@@ -20,7 +20,7 @@ AssurAgent :
 ## 2. Le vocabulaire, du plus simple au plus avancé
 
 ### LLM (Large Language Model)
-Un modèle qui génère du texte : ChatGPT, Claude, Llama… Ici on utilise **Llama 3.3** (open source), hébergé gratuitement par **Groq**. Le LLM sait bien écrire et raisonner, mais il **ne connaît pas notre contrat**. Il faut donc lui donner les bons extraits.
+Un modèle qui génère du texte : ChatGPT, Claude, Llama… Ici on utilise **GPT-OSS 120B** (modèle open source publié par OpenAI), hébergé gratuitement par **Groq**. Le LLM sait bien écrire et raisonner, mais il **ne connaît pas notre contrat**. Il faut donc lui donner les bons extraits.
 
 ### Chunk (morceau)
 On ne donne pas tout le contrat au LLM : on le découpe en morceaux, les **chunks**. Ici, **un chunk = un article** du contrat (« Article 5 — Vol et vandalisme »). C'est logique, car un article parle d'un seul sujet.
