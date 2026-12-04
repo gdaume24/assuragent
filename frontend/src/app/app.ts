@@ -1,6 +1,7 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
+import { marked } from 'marked';
 import { ApiService, Contract, Mode, Source, Step, Turn } from './api.service';
 
 interface Message {
@@ -67,6 +68,11 @@ export class App {
         error: fail,
       });
     }
+  }
+
+  /** Rendu Markdown ; Angular assainit le HTML injecté via [innerHTML]. */
+  protected md(text: string): string {
+    return marked.parse(text ?? '', { async: false, breaks: true }) as string;
   }
 
   reset(): void {

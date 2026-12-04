@@ -33,7 +33,11 @@
 
   @for (m of messages(); track $index) {
     <article class="msg" [class.user]="m.role === 'user'" [class.error]="m.error">
-      <div class="bubble">{{ m.content }}</div>
+      @if (m.role === 'assistant' && !m.error) {
+        <div class="bubble md" [innerHTML]="md(m.content)"></div>
+      } @else {
+        <div class="bubble">{{ m.content }}</div>
+      }
 
       @if (m.steps?.length) {
         <details class="panel">
