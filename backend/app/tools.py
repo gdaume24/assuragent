@@ -58,10 +58,10 @@ TOOL_SCHEMAS = [
         }, "required": ["damage_amount", "deductible"]}}},
     {"type": "function", "function": {
         "name": "check_claim_deadline",
-        "description": "Calcule la date limite de déclaration d'un sinistre et indique si l'assuré est dans les temps.",
+        "description": "Calcule UNE date limite (déclaration de sinistre, dépôt de plainte...) et indique si l'assuré est dans les temps. Un appel par délai.",
         "parameters": {"type": "object", "properties": {
             "event_date": {"type": "string", "description": "Date de découverte du sinistre, format AAAA-MM-JJ"},
             "days_allowed": {"type": "integer", "description": "Délai prévu par le contrat"},
-            "business_days": {"type": "boolean", "description": "true si le délai est en jours ouvrés"},
+            "business_days": {"type": "boolean", "description": "true pour des jours ouvrés ; false pour des jours calendaires ou des heures (48 h = 2 jours)"},
         }, "required": ["event_date", "days_allowed"]}}},
 ]

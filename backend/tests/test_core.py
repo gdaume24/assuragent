@@ -32,6 +32,12 @@ def test_deadline_business_days_skips_weekend():
     assert r["date_limite"] == "2026-12-08" and r["dans_les_temps"]
 
 
+def test_deadline_calendar_days_for_48_hours():
+    # Vol découvert jeudi 3 décembre : plainte sous 48 h -> 5 décembre ; déclaration 2 jours ouvrés -> lundi 7
+    assert check_claim_deadline("2026-12-03", 2, business_days=False)["date_limite"] == "2026-12-05"
+    assert check_claim_deadline("2026-12-03", 2, business_days=True)["date_limite"] == "2026-12-07"
+
+
 def test_retrieval_finds_theft_clause(store):
     top = store.search("franchise en cas de vol avec effraction dans mon logement", k=1, doc="habitation")
     assert "Vol" in top[0][0].section
