@@ -6,6 +6,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  VPS_HOST: ${{ vars.VPS_HOST || '46.202.155.8' }}
+  VPS_USER: ${{ vars.VPS_USER || 'deploy' }}
+
 permissions:
   contents: read
   packages: write
@@ -37,7 +41,6 @@ jobs:
 
   deploy:
     needs: images
-    if: vars.VPS_HOST != ''   # ignoré tant que le VPS n'est pas configuré
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -45,5 +48,5 @@ jobs:
         run: |
           install -m 700 -d ~/.ssh
           echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ vars.VPS_HOST }}" >> ~/.ssh/known_hosts
-          ssh "${{ vars.VPS_USER }}@${{ vars.VPS_HOST }}" /opt/stack/scripts/deploy.sh
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          ssh "$VPS_USER@$VPS_HOST" bash /opt/stack/scripts/deploy.sh
