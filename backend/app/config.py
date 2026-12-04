@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     index_path: Path = BASE_DIR / "data" / "index.npz"
     top_k: int = 4
     agent_max_steps: int = 6
+    root_path: str = ""  # "/api" derrière nginx, pour que Swagger fonctionne
     cors_origins: list[str] = ["http://localhost:4200"]
 
 

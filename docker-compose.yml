@@ -4,6 +4,7 @@ services:
     env_file: ./backend/.env
     environment:
       CORS_ORIGINS: '["http://localhost:8080"]'
+      ROOT_PATH: /api
     volumes:
       - models:/models
     healthcheck:

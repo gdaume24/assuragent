@@ -94,4 +94,6 @@ BM25 seul échoue sur les reformulations (« mon chien a mordu un passant » →
 - Streaming des réponses, observabilité (traces, coût, latence par requête).
 
 ---
+📘 **Comprendre le projet et son vocabulaire** : [docs/GUIDE.md](docs/GUIDE.md)
+
 Projet réalisé par **Geoffroy Daumer**, développeur Python / IA · [GitHub](https://github.com/gdaume24) · [LinkedIn](https://www.linkedin.com/in/geoffroy94)

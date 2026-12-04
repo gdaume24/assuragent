@@ -46,7 +46,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="AssurAgent API", version="1.0.0", lifespan=lifespan,
+app = FastAPI(title="AssurAgent API", version="1.0.0", lifespan=lifespan, root_path=settings.root_path,
               description="RAG et agent à outils pour expliquer des contrats d'assurance.")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins,
                    allow_methods=["*"], allow_headers=["*"])
