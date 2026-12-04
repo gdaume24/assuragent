@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.env
+backend/data/index.npz
+.pytest_cache/
+node_modules/
+dist/
+.angular/

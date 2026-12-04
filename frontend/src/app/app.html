@@ -1,0 +1,75 @@
+<header class="top">
+  <div class="brand">
+    <span class="logo">A</span>
+    <div>
+      <h1>AssurAgent</h1>
+      <p>Comprendre son contrat d'assurance, clause par clause.</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Mode">
+      <button [class.on]="mode() === 'agent'" (click)="mode.set('agent')" title="L'agent cherche, calcule et vérifie les délais">Agent</button>
+      <button [class.on]="mode() === 'ask'" (click)="mode.set('ask')" title="Une recherche, une réponse sourcée">RAG simple</button>
+    </div>
+    <select [ngModel]="contract()" (ngModelChange)="contract.set($event)" aria-label="Contrat">
+      <option [ngValue]="null">Tous les contrats</option>
+      <option ngValue="habitation">Habitation</option>
+      <option ngValue="auto">Auto</option>
+    </select>
+    @if (messages().length) { <button class="ghost" (click)="reset()">Nouvelle conversation</button> }
+  </div>
+</header>
+
+<main #thread class="thread">
+  @if (!messages().length) {
+    <section class="empty">
+      <h2>Posez une question sur votre couverture</h2>
+      <p>Les réponses citent les articles du contrat. En mode Agent, les montants et délais sont calculés par des outils, pas devinés par le modèle.</p>
+      <div class="examples">
+        @for (ex of examples; track ex) { <button (click)="send(ex)">{{ ex }}</button> }
+      </div>
+    </section>
+  }
+
+  @for (m of messages(); track $index) {
+    <article class="msg" [class.user]="m.role === 'user'" [class.error]="m.error">
+      <div class="bubble">{{ m.content }}</div>
+
+      @if (m.steps?.length) {
+        <details class="panel">
+          <summary>Raisonnement de l'agent · {{ m.steps!.length }} appel(s) d'outil</summary>
+          <ol>
+            @for (s of m.steps; track $index) {
+              <li>
+                <code class="tool">{{ s.tool }}</code>
+                <code class="args">{{ s.args | json }}</code>
+                @if (s.tool !== 'search_contracts') { <pre>{{ s.result | json }}</pre> }
+              </li>
+            }
+          </ol>
+        </details>
+      }
+      @if (m.citations?.length) {
+        <div class="chips">@for (c of m.citations; track c) { <span>{{ c }}</span> }</div>
+      }
+      @if (m.sources?.length) {
+        <details class="panel">
+          <summary>Sources · {{ m.sources!.length }} extrait(s)</summary>
+          @for (s of m.sources; track s.n) {
+            <div class="source"><b>[{{ s.n }}] {{ s.citation }}</b> <small>score {{ s.score }}</small><p>{{ s.text }}</p></div>
+          }
+        </details>
+      }
+    </article>
+  }
+
+  @if (loading()) {
+    <article class="msg"><div class="bubble typing">{{ mode() === 'agent' ? "L'agent consulte le contrat" : 'Recherche des clauses' }}<span>.</span><span>.</span><span>.</span></div></article>
+  }
+</main>
+
+<form class="composer" (ngSubmit)="send()">
+  <input name="q" [(ngModel)]="question" placeholder="Ex. : mon voisin a un dégât des eaux venant de chez moi..." autocomplete="off" maxlength="1000" />
+  <button type="submit" [disabled]="loading() || question.trim().length < 3">Envoyer</button>
+</form>
+<p class="disclaimer">Démonstration sur des contrats fictifs. Ne remplace pas un conseil juridique.</p>

@@ -1,0 +1,16 @@
+[
+  {"q": "Quelle franchise s'applique si on me cambriole ma maison ?", "doc": "habitation", "section": "Article 5"},
+  {"q": "Ma machine à laver a fui chez le voisin du dessous, suis-je couvert ?", "doc": "habitation", "section": "Article 3"},
+  {"q": "Combien de temps ai-je pour déclarer un vol de vélo dans mon appartement ?", "doc": "habitation", "section": "Article 9"},
+  {"q": "Ma vitre de véranda est cassée, y a-t-il une franchise ?", "doc": "habitation", "section": "Article 6"},
+  {"q": "Mon chien a mordu un passant, qui paie ?", "doc": "habitation", "section": "Article 8"},
+  {"q": "Puis-je résilier mon assurance habitation quand je veux ?", "doc": "habitation", "section": "Article 11"},
+  {"q": "Est-ce que mes meubles de 3 ans sont remboursés à neuf ?", "doc": "habitation", "section": "Article 10"},
+  {"q": "Mon pare-brise est fissuré, combien vais-je payer ?", "doc": "auto", "section": "Article 3"},
+  {"q": "On m'a volé ma voiture mais j'avais laissé les clés dessus", "doc": "auto", "section": "Article 4"},
+  {"q": "J'ai eu un accident responsable, que devient mon bonus ?", "doc": "auto", "section": "Article 7"},
+  {"q": "Ma voiture est tombée en panne devant chez moi, suis-je dépanné ?", "doc": "auto", "section": "Article 8"},
+  {"q": "Mon fils jeune conducteur a abîmé la voiture, quelle franchise ?", "doc": "auto", "section": "Article 5"},
+  {"q": "Ma voiture de 1 an est détruite, combien serai-je indemnisé ?", "doc": "auto", "section": "Article 10"},
+  {"q": "Quelle différence entre la formule tiers et tous risques ?", "doc": "auto", "section": "Article 1"}
+]

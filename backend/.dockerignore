@@ -1,0 +1,5 @@
+.env
+data/index.npz
+tests
+eval
+__pycache__

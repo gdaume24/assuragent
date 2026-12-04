@@ -1,0 +1,4 @@
+:root { --bg: #f5f7fa; --card: #fff; --text: #16202c; --muted: #5d6b7a; --line: #dde3ea; --accent: #0b6e4f; --chip: #e3f1ec;
+  color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1419; --card: #18202a; --text: #e6edf3; --muted: #93a1b0; --line: #2a3542; --accent: #2ea37c; --chip: #1d3a31; } }
+body { margin: 0; background: var(--bg); color: var(--text); }
