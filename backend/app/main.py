@@ -43,7 +43,19 @@ def build_store() -> VectorStore:
 async def lifespan(app: FastAPI):
     state.setdefault("store", build_store())
     state.setdefault("llm", OpenAICompatibleLLM(settings))
+    if not settings.llm_api_key:
+        log.warning("LLM_API_KEY est vide : renseignez-la dans backend/.env puis relancez.")
+    log.info("LLM : %s via %s", settings.llm_model, settings.llm_base_url)
     yield
+
+
+def _llm_error(exc: OpenAIError) -> HTTPException:
+    log.error("Appel LLM en échec : %s: %s", exc.__class__.__name__, exc)
+    hints = {"AuthenticationError": "clé API invalide ou absente (LLM_API_KEY dans backend/.env)",
+             "NotFoundError": "modèle inconnu chez ce fournisseur (LLM_MODEL)",
+             "RateLimitError": "quota gratuit atteint, réessayez dans une minute",
+             "APIConnectionError": "fournisseur LLM injoignable (réseau ou LLM_BASE_URL)"}
+    return HTTPException(502, f"Erreur du fournisseur LLM : {hints.get(exc.__class__.__name__, exc.__class__.__name__)}")
 
 
 app = FastAPI(title="AssurAgent API", version="1.0.0", lifespan=lifespan, root_path=settings.root_path,
@@ -86,7 +98,7 @@ def ask(q: Question):
     try:
         return answer(q.question, state["store"], state["llm"], k=settings.top_k, doc=q.contract)
     except OpenAIError as exc:
-        raise HTTPException(502, f"Erreur du fournisseur LLM : {exc.__class__.__name__}") from exc
+        raise _llm_error(exc) from exc
 
 
 @app.post("/agent")
@@ -95,4 +107,4 @@ def agent(q: Question):
         return run_agent(q.question, state["store"], state["llm"], settings.agent_max_steps,
                          history=[t.model_dump() for t in q.history])
     except OpenAIError as exc:
-        raise HTTPException(502, f"Erreur du fournisseur LLM : {exc.__class__.__name__}") from exc
+        raise _llm_error(exc) from exc

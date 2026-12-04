@@ -53,7 +53,8 @@ export class App {
       this.loading.set(false);
       this.scroll();
     };
-    const fail = () => done({ role: 'assistant', content: "Le service est indisponible. Réessayez dans un instant.", error: true });
+    const fail = (err: { error?: { detail?: string } }) =>
+      done({ role: 'assistant', content: err?.error?.detail ?? 'Le service est indisponible. Réessayez dans un instant.', error: true });
 
     if (this.mode() === 'agent') {
       this.api.agent(question, this.contract(), history).subscribe({
