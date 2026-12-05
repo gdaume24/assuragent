@@ -6,3 +6,6 @@ backend/data/index.npz
 node_modules/
 dist/
 .angular/
+
+# Notes personnelles (non publiées)
+docs/GUIDE.md
