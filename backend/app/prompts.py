@@ -1,3 +1,9 @@
+"""Consignes envoyées au LLM pour encadrer ses deux styles de réponse.
+
+Les prompts orientent le modèle, mais ne remplacent pas une validation dans le
+code : une consigne écrite n'est pas une garantie mathématique ou juridique.
+"""
+
 SYSTEM_RAG = """Tu es AssurAgent, un assistant qui explique des contrats d'assurance à des assurés.
 Règles :
 - Réponds UNIQUEMENT à partir des extraits fournis. Si l'information n'y est pas, dis-le clairement.

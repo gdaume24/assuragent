@@ -1,4 +1,4 @@
-"""Évaluation du retrieval : la bonne clause est-elle retrouvée ?
+"""Petit banc d'essai qui mesure si la recherche retrouve la clause attendue.
 
 Métriques : hit@1, hit@3 (la clause attendue est dans les k premiers résultats) et MRR.
 Lancement : python -m eval.run_eval [hybrid|dense|bm25]  (depuis backend/)
@@ -13,6 +13,11 @@ from app.store import FastEmbedder, VectorStore
 
 
 def main(mode: str = "hybrid", k: int = 3) -> dict:
+    """Évalue chaque question et affiche hit@1, hit@k et le rang réciproque moyen.
+
+    Ce score vérifie le retrieval (la sélection des passages), pas la qualité de
+    la réponse générée par le LLM. Les embeddings sont nécessaires sauf en BM25.
+    """
     questions = json.loads((Path(__file__).parent / "questions.json").read_text(encoding="utf-8"))
     embedder = None if mode == "bm25" else FastEmbedder(settings.embed_model)
     store = VectorStore(embedder, mode=mode)

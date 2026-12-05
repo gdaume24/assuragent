@@ -1,4 +1,9 @@
-"""Configuration centralisée, surchargeable par variables d'environnement ou .env."""
+"""Réglages de l'application et valeurs par défaut.
+
+Pydantic Settings lit les variables d'environnement et `backend/.env`, puis
+convertit leurs valeurs vers les bons types. Ainsi `TOP_K=4` devient un entier,
+et les modules importent tous le même objet `settings`.
+"""
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -7,6 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
+    """Options regroupées : fournisseur IA, index, recherche et serveur HTTP."""
     model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", extra="ignore")
 
     # Tout fournisseur compatible OpenAI : Groq (gratuit), Gemini, Mistral, Ollama (local)...
@@ -25,4 +31,5 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:4200"]
 
 
+# Instance partagée par l'application ; les tests peuvent remplacer ses champs.
 settings = Settings()

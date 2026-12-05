@@ -1,3 +1,6 @@
+/** Écran principal : état de la conversation et coordination des appels à l'API.
+ * Le HTML présente les messages ; cette classe décide quoi envoyer et quoi afficher.
+ */
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
@@ -5,6 +8,7 @@ import { marked } from 'marked';
 import { ApiService, Contract, Mode, Source, Step, Turn } from './api.service';
 
 interface Message {
+  /** Modèle d'affichage local ; il rassemble texte, sources et trace éventuelle. */
   role: 'user' | 'assistant';
   content: string;
   mode?: Mode;
@@ -21,9 +25,12 @@ interface Message {
   styleUrl: './app.css',
 })
 export class App {
+  /** Service injecté par Angular : seul point de passage vers le backend. */
   private api = inject(ApiService);
+  /** Référence à la zone défilante du fil de conversation. */
   private thread = viewChild<ElementRef<HTMLElement>>('thread');
 
+  /** Signals : quand leur valeur change, Angular rafraîchit les éléments liés. */
   protected readonly messages = signal<Message[]>([]);
   protected readonly loading = signal(false);
   protected readonly mode = signal<Mode>('agent');
@@ -38,6 +45,7 @@ export class App {
   ];
 
   send(text = this.question): void {
+    /** Valide le texte, conserve le contexte récent, puis choisit le mode API. */
     const question = text.trim();
     if (question.length < 3 || this.loading()) return;
     const history: Turn[] = this.messages()
@@ -76,10 +84,12 @@ export class App {
   }
 
   reset(): void {
+    /** Efface le fil affiché pour démarrer une nouvelle conversation. */
     this.messages.set([]);
   }
 
   private scroll(): void {
+    /** Attend le rendu Angular, puis amène le dernier message dans la vue. */
     setTimeout(() => this.thread()?.nativeElement.scrollTo({ top: 1e9, behavior: 'smooth' }));
   }
 }
